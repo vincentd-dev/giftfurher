@@ -1,4 +1,5 @@
-const STORAGE_KEY = "gift_website_progress_v2";
+// js/storage.js
+const STORAGE_KEY = "gift_website_progress_v3";
 
 const DEFAULT_STATE = {
   unlockedRooms: ["gate"],

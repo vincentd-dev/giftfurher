@@ -1,3 +1,4 @@
+// js/inventory.js
 import { sound } from "./sound.js";
 import { saveState } from "./storage.js";
 
@@ -7,7 +8,7 @@ export const CODE_REWARDS = {
     keyName: "Room Key 1",
     emoji: "🗝️",
     targetRoom: "1",
-    message: "Room Key 1 unlocked! Drag it onto the gate lock to open Room 1."
+    message: "Room Key 1 unlocked! Drag it onto the gate lock."
   },
   "101010": {
     keyId: "key-2",
@@ -48,7 +49,6 @@ export function initInventory({ state, onUnlockRoom, onChestProgress }) {
   const feedback = document.getElementById("code-feedback");
   const keyList = document.getElementById("key-list");
   const foundCodesList = document.getElementById("found-codes-list");
-  const key3dLabel = document.getElementById("key-3d-label");
 
   function grantKey(keyObj, codeLabel) {
     if (!state.keys.some((k) => k.id === keyObj.id)) {
@@ -59,7 +59,6 @@ export function initInventory({ state, onUnlockRoom, onChestProgress }) {
     }
     saveState(state);
     renderInventory(keyObj.id);
-    window.dispatchEvent(new CustomEvent("gift:key-updated", { detail: keyObj }));
   }
 
   function renderInventory(animateKeyId = null) {
@@ -77,15 +76,9 @@ export function initInventory({ state, onUnlockRoom, onChestProgress }) {
         card.addEventListener("dragstart", (e) => {
           sound.playSelect();
           e.dataTransfer.setData("text/plain", key.id);
-          window.dispatchEvent(new CustomEvent("gift:key-drag", { detail: key }));
         });
         keyList.appendChild(card);
       });
-    }
-
-    if (key3dLabel) {
-      const latest = state.keys[state.keys.length - 1];
-      key3dLabel.textContent = latest ? latest.name : "No Key Active";
     }
 
     if (foundCodesList) {
@@ -145,17 +138,16 @@ export function initInventory({ state, onUnlockRoom, onChestProgress }) {
       if (!keyId) return;
 
       if (target.dataset.acceptAllKeys === "true") {
-        onChestProgress(keyId);
+        onChestProgress?.(keyId);
         return;
       }
 
       if (target.dataset.acceptKey === keyId) {
-        const roomToOpen = target.dataset.unlockRoom || "1";
         sound.playUnlock();
         target.classList.add("unlock-burst");
         drawer?.classList.add("hidden");
         setTimeout(() => {
-          onUnlockRoom(roomToOpen);
+          onUnlockRoom?.("1");
         }, 420);
       }
     });

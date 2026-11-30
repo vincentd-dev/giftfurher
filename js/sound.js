@@ -1,3 +1,4 @@
+// js/sound.js
 class SoundEngine {
   constructor() {
     this.ctx = null;
@@ -42,7 +43,6 @@ class SoundEngine {
   playNotify() {
     this.tone(660, 0.11, "sine", 0.09);
     this.tone(880, 0.14, "sine", 0.09, 0.09);
-    this.tone(1100, 0.18, "triangle", 0.08, 0.18);
   }
 
   playUnlock() {

@@ -1,99 +1,22 @@
-/* Toggleable Pink Floral + Bunnies & Cats Theme AND Mandatory Room 2, 3, 5 Pink Aesthetic */
 body.theme-pink-floral,
 .view.force-pink {
-  --bg-main: #ffe6f2;
-  --bg-panel: #fff2f8;
-  --bg-card: #ffd6ea;
-  --text-main: #4a1933;
-  --text-muted: #7d3b5c;
-  --accent: #ff5ca8;
-  --accent-strong: #e62e84;
-  --border-soft: rgba(230, 46, 132, 0.24);
+  --bg-main: #291421;
+  --bg-panel: #3b1c30;
+  --bg-card: #4d253f;
+  --text-main: #fff3f9;
+  --text-muted: #f2c6dc;
+  --accent: #ff69b4;
+  --accent-strong: #ff3399;
+  --border-soft: rgba(255, 182, 219, 0.25);
 }
 
-body.theme-pink-floral {
-  background-color: #ffe6f2;
-  background-image:
-    radial-gradient(circle at 20px 20px, rgba(255, 111, 174, 0.22) 4px, transparent 5px),
-    radial-gradient(circle at 60px 60px, rgba(255, 182, 217, 0.35) 6px, transparent 7px);
-  background-size: 80px 80px;
-}
-
-.view.force-pink {
-  background: linear-gradient(160deg, #fff2f8, #ffd9ec);
-  color: #4a1933;
-  border: 2px solid rgba(255, 92, 168, 0.38);
-  border-radius: 26px;
-  padding: 1.5rem;
-  box-shadow: 0 18px 42px rgba(230, 46, 132, 0.18);
-  position: relative;
-}
-
-.view.force-pink::before {
-  content: "🌸 🐰 🐱 🌸";
-  position: absolute;
-  top: 0.95rem;
-  right: 1.25rem;
-  font-size: 1.15rem;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-.view.force-pink .cd-rack-panel,
-.view.force-pink .player-tv-panel,
-.view.force-pink .cleanup-zone,
-.view.force-pink .external-quest-card {
-  background: rgba(255, 255, 255, 0.76);
-  border-color: rgba(255, 92, 168, 0.28);
-}
-
-.view.force-pink .lyric-line {
-  color: #5a223f;
-}
-
-.view.force-pink .lyric-line.active-lyric {
-  color: #d91c77;
-  text-shadow: none;
-}
-
-/* Room 4 Dungeon Theme */
 .view.dungeon-view {
-  background: radial-gradient(circle at top, #23192d, #0f0b14 78%);
-  color: #ede6f5;
-  border: 2px solid #6b4c8c;
-  border-radius: 26px;
-  padding: 1.75rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-}
-
-.code-callout {
-  display: inline-block;
-  margin-top: 0.35rem;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 92, 168, 0.18);
-  border: 1px solid #ff5ca8;
-  color: #701643;
-}
-
-.room-2-stage {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 0.9rem;
-  margin: 1rem 0 1.25rem;
-}
-
-.critter-card {
-  background: rgba(255, 255, 255, 0.84);
-  border: 2px solid #ff8ec3;
-  border-radius: 18px;
-  padding: 1rem;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
-}
-
-.critter-card:hover {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 10px 24px rgba(255, 92, 168, 0.25);
+  --bg-main: #110c1c;
+  --bg-panel: #1b132b;
+  --bg-card: #261b3d;
+  --text-main: #f3ecff;
+  --text-muted: #c2b2e0;
+  --accent: #9d6bff;
+  --accent-strong: #7c4dff;
+  --border-soft: rgba(177, 138, 255, 0.28);
 }
