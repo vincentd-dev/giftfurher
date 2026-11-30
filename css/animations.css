@@ -1,0 +1,228 @@
+/* Key Pop-out into Inventory */
+@keyframes keyPopOut {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(-25deg) translateY(18px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+.key-pop-anim {
+  animation: keyPopOut 0.55s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+}
+
+/* Lock & Chest Unlock Burst */
+@keyframes lockUnlockSpin {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.26) rotate(22deg);
+    box-shadow: 0 0 40px #ff7eb6;
+  }
+  100% {
+    transform: scale(0.95) rotate(-12deg);
+    opacity: 0.85;
+  }
+}
+
+.unlock-burst {
+  animation: lockUnlockSpin 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+/* Fast White Flash + Room Slide-In */
+@keyframes whiteFlashPulse {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.flash-bang {
+  animation: whiteFlashPulse 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes roomSlideEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(70px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.room-slide-enter {
+  animation: roomSlideEnter 0.52s cubic-bezier(0.2, 0.95, 0.25, 1) forwards;
+}
+
+/* 3D CD Spin, Eject, and Return */
+@keyframes cdSpin {
+  from {
+    transform: rotateY(10deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateY(10deg) rotateZ(360deg);
+  }
+}
+
+.disc-3d.is-spinning {
+  animation: cdSpin 2.6s linear infinite;
+}
+
+@keyframes cdEject {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(-28px) scale(1.08) rotate(24deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-48px) scale(0.75) rotate(60deg);
+    opacity: 0;
+  }
+}
+
+.disc-3d.is-ejecting {
+  animation: cdEject 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+@keyframes cdReturnPop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.3;
+  }
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cd-disc-card.cd-returned {
+  animation: cdReturnPop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+/* Notification & Modal Bouncy Entrances */
+@keyframes notifSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter-notification:not(.hidden) {
+  animation: notifSlideUp 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.letter-modal-card {
+  animation: modalPopIn 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+/* Bunny & Cat Gentle Bounce */
+@keyframes cuteHop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.04);
+  }
+}
+
+.cute-critter {
+  display: inline-block;
+  animation: cuteHop 1.9s ease-in-out infinite;
+}
+
+/* Room 1 Warm Cozy Lamp Breathing */
+@keyframes cozyLampGlow {
+  0%, 100% {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 0 42px rgba(255, 190, 130, 0.08);
+  }
+  50% {
+    box-shadow: 0 18px 46px rgba(255, 175, 105, 0.16), inset 0 0 65px rgba(255, 200, 145, 0.16);
+  }
+}
+
+#room-1.active-view {
+  position: relative;
+  overflow: hidden;
+  animation: roomSlideEnter 0.52s cubic-bezier(0.2, 0.95, 0.25, 1) forwards,
+             cozyLampGlow 4.5s ease-in-out infinite;
+}
+
+/* Room 4 Dungeon Torch Flicker & Rune Pulse */
+@keyframes dungeonTorchPulse {
+  0%, 100% {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 0 45px rgba(157, 107, 255, 0.14);
+    border-color: #6b4c8c;
+  }
+  50% {
+    box-shadow: 0 24px 60px rgba(120, 65, 210, 0.28), inset 0 0 75px rgba(185, 130, 255, 0.24);
+    border-color: #a678ff;
+  }
+}
+
+#room-4.active-view {
+  position: relative;
+  overflow: hidden;
+  animation: roomSlideEnter 0.52s cubic-bezier(0.2, 0.95, 0.25, 1) forwards,
+             dungeonTorchPulse 3.2s ease-in-out infinite;
+}
+
+.room-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#room-1 > *:not(.room-ambient-canvas),
+#room-4 > *:not(.room-ambient-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+.tilt-card {
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.25, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Her — Interactive Gift</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="theme-default">
+  <!-- Fast white-flash & transition overlay -->
+  <div id="transition-overlay" class="transition-overlay" aria-hidden="true">
+    <div id="flash-layer" class="flash-layer"></div>
+    <canvas id="transition-canvas" class="transition-canvas"></canvas>
+    <div id="transition-prompt" class="transition-prompt hidden"></div>
+  </div>
+
+  <!-- Top HUD: Pink Key & Inventory Menu + Theme Toggle + Room Jump -->
+  <header id="hud-bar" class="hud-bar">
+    <div class="hud-left">
+      <button id="toggle-inventory-btn" class="anim-btn pink-menu-btn" type="button">
+        <span class="key-icon">🗝️</span>
+        <span>Pink Key Menu</span>
+      </button>
+      <button id="toggle-theme-btn" class="anim-btn secondary-btn" type="button">
+        <span>Pink Floral / Bunnies &amp; Cats: <strong id="theme-status">OFF</strong></span>
+      </button>
+    </div>
+    <nav id="room-nav" class="room-nav" aria-label="Unlocked Rooms">
+      <!-- Populated dynamically from saved progress in localStorage -->
+    </nav>
+  </header>
+
+  <!-- Slide-out Pink Key & Code Inventory Drawer -->
+  <aside id="inventory-drawer" class="inventory-drawer hidden" aria-label="Key Inventory">
+    <div class="drawer-header">
+      <h2>Pink Key Inventory</h2>
+      <button id="close-inventory-btn" class="anim-btn icon-btn" type="button" aria-label="Close Menu">✕</button>
+    </div>
+
+    <form id="code-form" class="code-form">
+      <label for="code-input">Enter Discovered Code</label>
+      <div class="code-row">
+        <input
+          id="code-input"
+          type="text"
+          autocomplete="off"
+          placeholder="e.g. 2007"
+        />
+        <button type="submit" class="anim-btn primary-btn">Unlock</button>
+      </div>
+      <p id="code-feedback" class="code-feedback" role="status"></p>
+    </form>
+
+    <div class="inventory-section">
+      <h3>Your Keys (Drag onto a Lock or Chest)</h3>
+      <div id="key-list" class="key-list"></div>
+    </div>
+
+    <div class="inventory-section">
+      <h3>Found Codes</h3>
+      <ul id="found-codes-list" class="found-codes-list"></ul>
+    </div>
+  </aside>
+
+  <!-- Main Interactive Stage -->
+  <main id="stage" class="stage">
+    <!-- Opening Black Silhouette Gate -->
+    <section id="gate-view" class="view active-view" data-room="gate">
+      <div class="gate-container">
+        <p class="gate-hint">Enter the code in the Pink Key Menu to receive your key, then drag it to the lock.</p>
+        <div id="gate-silhouette" class="gate-silhouette">
+          <div class="gate-door left-door"></div>
+          <div class="gate-door right-door"></div>
+          <div id="gate-lock" class="gate-lock drop-target" data-accept-key="cupid-fairy-key">
+            <span class="lock-glyph">🔒</span>
+            <span class="lock-label">Drop Key Here</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Room 1: Cozy Room (Non-Pink Default) — CD Player, TV (.mp4), TikTok Lyrics, 10 CDs & Letters -->
+    <section id="room-1" class="view" data-room="1">
+      <div class="room-header">
+        <h2>Room 1 — Cozy CD &amp; TV Lounge</h2>
+        <p>Drag a CD into the player to spin it, watch the TV, follow the lyrics, and open your letter.</p>
+      </div>
+      <div class="room-1-grid">
+        <div class="cd-rack-panel">
+          <h3>10 CDs</h3>
+          <div id="room1-cd-rack" class="cd-rack"></div>
+        </div>
+
+        <div class="player-tv-panel">
+          <div id="room1-cd-slot" class="cd-slot drop-target" data-room-player="1">
+            <div id="room1-spinning-disc" class="spinning-disc">CD</div>
+            <p class="slot-caption">Drag a CD here to play • <button id="room1-eject-btn" class="anim-btn small-btn" type="button">Eject CD</button></p>
+          </div>
+
+          <div class="tv-frame">
+            <video id="room1-tv-video" class="tv-video" controls playsinline></video>
+            <div id="room1-lyrics-box" class="tiktok-lyrics-box" aria-live="polite">
+              <p class="lyric-line active-lyric">Select a CD to start the music &amp; lyrics...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Room 2: Mandatory Pink Floral + Bunnies & Cats + Code (101010 tie-in) + Roblox Puzzle Link/QR -->
+    <section id="room-2" class="view force-pink" data-room="2">
+      <div class="room-header">
+        <h2>Room 2 — Pink Floral Bunny &amp; Cat Sanctuary</h2>
+        <p id="room2-code-banner" class="code-callout">
+          Code: <strong>101010</strong> — 10 CDs, 10 songs, and 10 letters!
+        </p>
+      </div>
+      <div id="room2-stage" class="room-2-stage"></div>
+      <div class="external-quest-card">
+        <h3>5-Room Roblox Puzzle Quest</h3>
+        <p>Complete the tutorial and all 5 rooms in Roblox (ending with Yureii's height in feet &amp; inches) to get the code for Room 3.</p>
+        <div class="quest-actions">
+          <!-- Replace href="#" with your Roblox game URL -->
+          <a id="roblox-link" class="anim-btn primary-btn" href="#" target="_blank" rel="noopener noreferrer">Open Roblox Game</a>
+          <!-- Optional QR image: place in assets/images/roblox-qr.png -->
+          <img id="roblox-qr" class="qr-thumb" src="assets/images/roblox-qr.png" alt="Roblox Game QR Code" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Room 3: Mandatory Pink Cozy Room + Roaming/Cursor-Jumping Cats + 10 CDs + Hidden Cleanup Code -->
+    <section id="room-3" class="view force-pink" data-room="3">
+      <canvas id="room3-cats-canvas" class="cats-canvas"></canvas>
+      <div class="room-header">
+        <h2>Room 3 — Pink Cozy Room &amp; Kitty Lounge</h2>
+        <p>Enjoy the 10 CDs, TV, and letters—and see what's tucked around the room.</p>
+      </div>
+      <div class="room-3-grid">
+        <div class="cd-rack-panel">
+          <h3>Room 3 CDs</h3>
+          <div id="room3-cd-rack" class="cd-rack"></div>
+        </div>
+        <div class="player-tv-panel">
+          <div id="room3-cd-slot" class="cd-slot drop-target" data-room-player="3">
+            <div id="room3-spinning-disc" class="spinning-disc">CD</div>
+            <p class="slot-caption">Drag a CD here to play • <button id="room3-eject-btn" class="anim-btn small-btn" type="button">Eject CD</button></p>
+          </div>
+          <div class="tv-frame">
+            <video id="room3-tv-video" class="tv-video" controls playsinline></video>
+            <div id="room3-lyrics-box" class="tiktok-lyrics-box" aria-live="polite">
+              <p class="lyric-line active-lyric">Drag a CD into the slot to begin...</p>
+            </div>
+          </div>
+        </div>
+        <div id="room3-cleanup-zone" class="cleanup-zone">
+          <h3>Tidy Up the Room</h3>
+          <div id="cleanup-items" class="cleanup-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Room 4: Dungeon Style + Permanent Discord Invite / QR -->
+    <section id="room-4" class="view dungeon-view" data-room="4">
+      <div class="dungeon-card">
+        <h2>Room 4 — Dungeon Gate to Discord</h2>
+        <p>Enter the dungeon server, claim your key, pick your class, defeat 10 mobs, and defeat Simimator for the next code.</p>
+        <div class="quest-actions">
+          <!-- Replace href="#" with your permanent Discord invite URL -->
+          <a id="discord-link" class="anim-btn primary-btn" href="#" target="_blank" rel="noopener noreferrer">Join Permanent Discord Server</a>
+          <!-- Optional QR image: place in assets/images/discord-qr.png -->
+          <img id="discord-qr" class="qr-thumb" src="assets/images/discord-qr.png" alt="Discord Server QR Code" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Room 5: Pink Floral Final Room — 5-Key Chest, Letter Slot & .exe Download -->
+    <section id="room-5" class="view force-pink" data-room="5">
+      <div class="room-header">
+        <h2>Room 5 — Final Chest &amp; Finale</h2>
+        <p>Drag all 5 keys onto the chest to unlock your final letter and webcam ASCII tool.</p>
+      </div>
+      <div id="room5-chest" class="chest-box drop-target" data-accept-all-keys="true">
+        <div class="chest-lid">🎁</div>
+        <p id="chest-status">Keys Placed: <span id="chest-key-count">0</span> / 5</p>
+      </div>
+      <div id="room5-reward" class="reward-panel hidden">
+        <button id="open-final-letter-btn" class="anim-btn primary-btn" type="button">Read Final Letter</button>
+        <!-- Place zipped .exe at assets/downloads/webcam_gift.zip -->
+        <a class="anim-btn secondary-btn" href="assets/downloads/webcam_gift.zip" download>Download Webcam ASCII (.zip)</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cute Pink Floral Notification Toast for Letters -->
+  <div id="letter-notification" class="letter-notification hidden" role="button" tabindex="0">
+    <div class="notif-badge">🌸 New Letter</div>
+    <p class="notif-text">
+      Read this letter! This is the reason why I chose this song and why it's dedicated to you. Along with that, I might have some things to say besides that inside this letter!
+    </p>
+  </div>
+
+  <!-- Letter Modal (Plays over room while song, lyrics & video keep playing) -->
+  <div id="letter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="letter-modal-card">
+      <div class="modal-header">
+        <h3 id="letter-title">Letter</h3>
+        <button id="close-letter-btn" class="anim-btn icon-btn" type="button" aria-label="Close Letter">✕</button>
+      </div>
+      <div id="letter-body" class="letter-body"></div>
+    </div>
+  </div>
+
+  <!-- Shared Audio Element for CD Songs -->
+  <audio id="cd-audio" preload="metadata"></audio>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
